@@ -1,5 +1,6 @@
 import { useState } from "react";
 import Sidebar from "./Sidebar";
+import SearchBar from "./SearchBar";
 
 export default function Header() {
   const [showSideBar, setShowSideBar] = useState(false);
@@ -10,7 +11,7 @@ export default function Header() {
 
   return (
     <header
-      className="Header h-32 bg-neutral-100 justify-center flex flex-col z-10
+      className="Header relative h-32 bg-neutral-100 justify-center flex flex-col z-10 
   "
     >
       <img
@@ -22,6 +23,9 @@ export default function Header() {
         onClick={toggleSidebar}
       />
       <div>{showSideBar && <Sidebar />}</div>
+      <div className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2">
+        <SearchBar />
+      </div>
     </header>
   );
 }

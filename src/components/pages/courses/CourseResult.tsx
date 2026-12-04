@@ -85,7 +85,14 @@ export default function CourseResult({
       }
     };
     getTransferCourses();
-  }, [rerender]);
+  }, [
+    corseInfo.course_code,
+    maxCode,
+    minCode,
+    onlyCommunity,
+    rerender,
+    subject,
+  ]);
 
   return (
     <div className="flex h-125 flex-col overflow-hidden">
@@ -93,11 +100,18 @@ export default function CourseResult({
         <p>Showing results for</p>
         <p className="font-bold font-exo-2">{`${subject} ${corseInfo.course_code} — ${corseInfo.title}`}</p>
       </div>
-      <div className="mx-30 overflow-y-auto overflow-x-hidden">
-        {transferCourses.map((course, index) => (
-          <TransferCourse key={`${course?.sgbi_code}-${index}`} data={course} />
-        ))}
-      </div>
+      {transferCourses.length ? (
+        <div className="mx-30 overflow-y-auto overflow-x-hidden">
+          {transferCourses.map((course, index) => (
+            <TransferCourse
+              key={`${course?.sgbi_code}-${index}`}
+              data={course}
+            />
+          ))}
+        </div>
+      ) : (
+        <p className="text-center">No results :(</p>
+      )}
     </div>
   );
 }

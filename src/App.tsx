@@ -6,6 +6,7 @@ import AboutPage from "./components/pages/about/AboutPage";
 import DisclaimerPage from "./components/pages/disclaimer/DisclaimerPage";
 import CoursesPage from "./components/pages/courses/CoursesPage";
 import SectionsPage from "./components/pages/sections/SectionsPage";
+import SearchPage from "./components/pages/search/SearchPage";
 
 function App() {
   return (
@@ -20,6 +21,7 @@ function App() {
             <Route path="/disclaimer" element={<DisclaimerPage />} />
             <Route path="/courses" element={<CoursesPage />} />
             <Route path="/sections" element={<SectionsPage />} />
+            <Route path="/searchPage" element={<SearchPage />} />
           </Routes>
         </div>
         <Footer />

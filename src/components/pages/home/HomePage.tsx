@@ -1,8 +1,9 @@
 import PageButton from "./PageButton";
+import WelcomeMessage from "./WelcomeMessage";
 
 export default function HomePage() {
   return (
-    <main className="DisclaimerPage max-h-219 min-h-219 flex flex-col justify-around min-w-full ">
+    <main className="DisclaimerPage max-h-229 min-h-229 flex flex-col justify-around min-w-full ">
       <div className="h-150 bg-[url('/images/MU.jpg')] bg-cover bg-center bg-no-repeat flex items-center justify-center *:mx-2">
         <PageButton
           title={"HOW TO USE THIS TOOL"}
@@ -19,6 +20,9 @@ export default function HomePage() {
           image={"/svgs/dashboard.svg"}
           link={"/sections"}
         />
+      </div>
+      <div className="w-full flex justify-center">
+        <WelcomeMessage />
       </div>
       <div className="min-h-50 bg-neutral-100 flex items-center flex-col w-full text-center justify-around py-10 px-25">
         <h1 className="font-exo-2 font-bold text-2xl">FIND TRANSFER CLASSES</h1>

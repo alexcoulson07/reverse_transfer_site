@@ -1,11 +1,11 @@
 import { useState } from "react";
 import Info from "../../general/Info";
-import TypeButtons from "./TypeButtons";
 import SubjectSelect from "./SubjectSelect";
 import CourseSelect from "./CourseSelect";
 import type { Course } from "./CourseSelect";
 import CourseResults from "./CourseResults";
 import ResultsButton from "./ResultsButton";
+import FilterSelect from "./FilterSelect";
 
 const tooltips = {
   type: "Choose to find a specific course, or use a premade set of courses.",
@@ -15,14 +15,15 @@ const tooltips = {
 };
 
 export default function CoursesPage() {
-  const [using, setUsing] = useState<"COURSES" | "SECTION">("COURSES");
   const [subject, setSubject] = useState<string>("");
   const [courseInfo, setCourseInfo] = useState<Course>({
     course_code: "",
     title: "",
   });
+  const [minCode, setMinCode] = useState<string>("");
+  const [maxCode, setMaxCode] = useState<string>("");
+  const [onlyCommunity, setOnlyCommunity] = useState<boolean>(false);
   const [updateResults, setUpdateResults] = useState(0);
-
   return (
     <main className="CoursesPage min-h-225 flex flex-col justify-center min-w-full items-center">
       <div className="h-25 bg-black w-full text-white flex flex-col justify-around items-center">
@@ -35,27 +36,10 @@ export default function CoursesPage() {
         <div className="h-100 py-10 px-30 flex flex-col justify-around items-center">
           <div className="relative flex w-118 justify-center items-center">
             <div className="absolute -left-14">
-              <Info tooltip={tooltips.type} />
+              <Info tooltip={tooltips.subject} />
             </div>
-            <TypeButtons
-              using={using}
-              updater={setUsing}
-              subjectUpdater={setSubject}
-              courseUpdater={setCourseInfo}
-            />
+            <SubjectSelect updater={setSubject} courseUpdater={setCourseInfo} />
           </div>
-
-          {using === "COURSES" && (
-            <div className="relative flex w-118 justify-center items-center">
-              <div className="absolute -left-14">
-                <Info tooltip={tooltips.subject} />
-              </div>
-              <SubjectSelect
-                updater={setSubject}
-                courseUpdater={setCourseInfo}
-              />
-            </div>
-          )}
           {subject && (
             <div className="relative flex w-118 justify-center items-center">
               <div className="absolute -left-14">
@@ -68,6 +52,16 @@ export default function CoursesPage() {
               />
             </div>
           )}
+          <div>
+            <FilterSelect
+              minCode={minCode}
+              setMinCode={setMinCode}
+              maxCode={maxCode}
+              setMaxCode={setMaxCode}
+              onlyCommunity={onlyCommunity}
+              setOnlyCommunity={setOnlyCommunity}
+            />
+          </div>
           {courseInfo.course_code != "" && (
             <ResultsButton result={updateResults} updater={setUpdateResults} />
           )}
@@ -78,6 +72,9 @@ export default function CoursesPage() {
           <div>
             <CourseResults
               courseDatas={[{ corseInfo: courseInfo, subject: subject }]}
+              minCode={minCode}
+              maxCode={maxCode}
+              onlyCommunity={onlyCommunity}
               updateResults={updateResults}
             />
           </div>

@@ -1,7 +1,6 @@
 import { useEffect, useState } from "react";
 
-const COURSES_URL =
-  "http://localhost:4322/api/subjectCourses?sgbi=003210&subject=";
+const COURSES_URL = "http://localhost:4003/api/subjectCourses?subject=";
 
 interface CourseSelectProps {
   courseInfo: Course;

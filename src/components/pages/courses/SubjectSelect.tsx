@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
 import type { Course } from "./CourseSelect";
 
-const url = "http://localhost:4322/api/schoolSubjects?sgbi=003210";
+const url = "http://localhost:4003/api/schoolSubjects";
 
 interface SubjectSelectProps {
   updater: React.Dispatch<React.SetStateAction<string>>;

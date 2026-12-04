@@ -2,12 +2,40 @@ import { useState, useEffect } from "react";
 import type { Course } from "./CourseSelect";
 import TransferCourse from "./TransferCourse";
 
-const url = (subject: string, number: string) =>
-  `http://localhost:4322/api/transferCourses?subject=${subject}&number=${number}`;
+interface urlParams {
+  subject: string;
+  number: string;
+  maxCode: string;
+  minCode: string;
+  onlyCommunity: boolean;
+}
+
+const url = ({
+  subject,
+  number,
+  maxCode,
+  minCode,
+  onlyCommunity,
+}: urlParams) => {
+  let base = `http://localhost:4001/api/transferCourses?subject=${subject}&code=${number}`;
+  if (minCode.length) {
+    base += `&minCode=${minCode}`;
+  }
+  if (maxCode.length) {
+    base += `&maxCode=${maxCode}`;
+  }
+  if (onlyCommunity) {
+    base += `&schoolType=community_college`;
+  }
+  return base;
+};
 
 interface CourseResultProps {
   corseInfo: Course;
   subject: string;
+  maxCode: string;
+  minCode: string;
+  onlyCommunity: boolean;
   rerender: number;
 }
 
@@ -26,6 +54,9 @@ export interface transferCourse {
 
 export default function CourseResult({
   corseInfo,
+  maxCode,
+  minCode,
+  onlyCommunity,
   subject,
   rerender,
 }: CourseResultProps) {
@@ -34,11 +65,20 @@ export default function CourseResult({
   useEffect(() => {
     const getTransferCourses = async () => {
       try {
-        const response = await fetch(url(subject, corseInfo.course_code));
+        const response = await fetch(
+          url({
+            subject,
+            number: corseInfo.course_code,
+            maxCode,
+            minCode,
+            onlyCommunity,
+          }),
+        );
         if (!response.ok) {
           console.error(`HTTP error ${response.status}`);
         }
         const data = await response.json();
+        console.log(data);
         setTransferCourses(data?.transfer_courses);
       } catch (err) {
         console.error(err instanceof Error ? err.message : String(err));

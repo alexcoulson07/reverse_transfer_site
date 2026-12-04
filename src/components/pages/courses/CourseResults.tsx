@@ -2,12 +2,21 @@ import type { CourseData } from "./CourseResult";
 import CourseResult from "./CourseResult";
 import { memo } from "react";
 
-interface CourseDatas {
+interface CourseResultsProps {
   courseDatas: CourseData[];
   updateResults: number;
+  minCode: string;
+  maxCode: string;
+  onlyCommunity: boolean;
 }
 
-function CourseResults({ courseDatas, updateResults }: CourseDatas) {
+function CourseResults({
+  courseDatas,
+  updateResults,
+  maxCode,
+  minCode,
+  onlyCommunity,
+}: CourseResultsProps) {
   return (
     <div>
       {courseDatas.map((data) => (
@@ -15,6 +24,9 @@ function CourseResults({ courseDatas, updateResults }: CourseDatas) {
           key={data.subject}
           subject={data.subject}
           corseInfo={data.corseInfo}
+          maxCode={maxCode}
+          minCode={minCode}
+          onlyCommunity={onlyCommunity}
           rerender={updateResults}
         />
       ))}
